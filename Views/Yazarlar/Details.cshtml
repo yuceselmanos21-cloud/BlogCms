@@ -1,0 +1,47 @@
+@model Yazar
+@{
+    ViewData["Title"] = Model.TamAd;
+    ViewData["Subtitle"] = Model.Email;
+    ViewData["HideCreateButton"] = true;
+}
+
+<partial name="_PageHeader" />
+
+<div class="detail-card mb-4">
+    <h2 class="h6 text-muted text-uppercase mb-2">Biyografi</h2>
+    <p class="mb-0">@(string.IsNullOrWhiteSpace(Model.Biyografi) ? "Biyografi girilmemiş." : Model.Biyografi)</p>
+</div>
+
+<h2 class="h5 fw-semibold mb-3">
+    <i class="bi bi-journal-text me-2"></i>Makaleleri
+    <span class="badge badge-count rounded-pill">@Model.Makaleler.Count</span>
+</h2>
+
+@if (!Model.Makaleler.Any())
+{
+    <div class="content-card empty-state py-4 mb-4">
+        <p class="mb-0">Bu yazara ait makale yok.</p>
+    </div>
+}
+else
+{
+    <div class="content-card article-list mb-4">
+        <div class="list-group list-group-flush">
+            @foreach (var m in Model.Makaleler.OrderByDescending(x => x.YayinTarihi))
+            {
+                <a asp-controller="Makaleler" asp-action="Details" asp-route-id="@m.Id"
+                   class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                    <span class="fw-medium">@m.Baslik</span>
+                    <small class="text-muted">@m.YayinTarihi.ToShortDateString()</small>
+                </a>
+            }
+        </div>
+    </div>
+}
+
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">
+    <i class="bi bi-pencil me-1"></i>Düzenle
+</a>
+<a asp-action="Index" class="btn btn-outline-secondary">
+    <i class="bi bi-arrow-left me-1"></i>Listeye Dön
+</a>

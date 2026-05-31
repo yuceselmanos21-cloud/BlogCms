@@ -1,0 +1,75 @@
+@model IEnumerable<Makale>
+@{
+    ViewData["Title"] = "Ana Sayfa";
+}
+
+<div class="hero-panel">
+    <h1><i class="bi bi-speedometer2 me-2"></i>@ViewBag.Baslik</h1>
+    <p class="lead">Makaleler, yazarlar ve yorumlar için modern içerik yönetim paneli.</p>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="stat-card stat-authors">
+            <div class="card-body p-4">
+                <div class="stat-icon"><i class="bi bi-people"></i></div>
+                <p class="stat-label">Yazarlar</p>
+                <p class="stat-value">@ViewBag.YazarSayisi</p>
+                <a asp-controller="Yazarlar" asp-action="Index" class="stretched-link" aria-label="Yazarlar"></a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card stat-articles">
+            <div class="card-body p-4">
+                <div class="stat-icon"><i class="bi bi-journal-text"></i></div>
+                <p class="stat-label">Makaleler</p>
+                <p class="stat-value">@ViewBag.MakaleSayisi</p>
+                <a asp-controller="Makaleler" asp-action="Index" class="stretched-link" aria-label="Makaleler"></a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card stat-comments">
+            <div class="card-body p-4">
+                <div class="stat-icon"><i class="bi bi-chat-square-text"></i></div>
+                <p class="stat-label">Yorumlar</p>
+                <p class="stat-value">@ViewBag.YorumSayisi</p>
+                <a asp-controller="Yorumlar" asp-action="Index" class="stretched-link" aria-label="Yorumlar"></a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="content-card">
+    <div class="card-header bg-white border-bottom px-4 py-3">
+        <h2 class="h5 mb-0 fw-semibold"><i class="bi bi-clock-history me-2 text-primary"></i>Son Makaleler</h2>
+    </div>
+    @if (!Model.Any())
+    {
+        <div class="empty-state">
+            <i class="bi bi-inbox d-block"></i>
+            <p class="mb-0">Henüz makale yok.</p>
+        </div>
+    }
+    else
+    {
+        <div class="list-group list-group-flush article-list">
+            @foreach (var m in Model)
+            {
+                <a asp-controller="Makaleler" asp-action="Details" asp-route-id="@m.Id"
+                   class="list-group-item list-group-item-action">
+                    <div class="d-flex w-100 justify-content-between align-items-start gap-3">
+                        <div>
+                            <h5 class="mb-1">@m.Baslik</h5>
+                            <small class="text-muted">
+                                <i class="bi bi-person me-1"></i>@m.Yazar?.TamAd
+                            </small>
+                        </div>
+                        <small class="text-muted text-nowrap">@m.YayinTarihi.ToShortDateString()</small>
+                    </div>
+                </a>
+            }
+        </div>
+    }
+</div>

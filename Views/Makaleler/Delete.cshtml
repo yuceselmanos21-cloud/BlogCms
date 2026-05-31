@@ -1,0 +1,32 @@
+@model Makale
+@{
+    ViewData["Title"] = "Makale Sil";
+    ViewData["HideCreateButton"] = true;
+}
+
+<partial name="_PageHeader" />
+
+<div class="form-card delete-panel">
+    <div class="card-body">
+        <div class="alert alert-warning d-flex align-items-start gap-2 mb-4" role="alert">
+            <i class="bi bi-exclamation-triangle-fill fs-5"></i>
+            <div>
+                <strong>Dikkat!</strong> Bu makaleyi silmek istediğinize emin misiniz?
+                <span class="d-block mt-1 small">Bağlı @Model.Yorumlar.Count yorum da kalıcı olarak silinecektir.</span>
+            </div>
+        </div>
+        <dl class="row mb-4">
+            <dt class="col-sm-3 text-muted">Başlık</dt>
+            <dd class="col-sm-9 fw-medium">@Model.Baslik</dd>
+            <dt class="col-sm-3 text-muted">Yazar</dt>
+            <dd class="col-sm-9">@Model.Yazar?.TamAd</dd>
+            <dt class="col-sm-3 text-muted">Yorum</dt>
+            <dd class="col-sm-9"><span class="badge badge-count">@Model.Yorumlar.Count</span></dd>
+        </dl>
+        <form asp-action="Delete">
+            <input type="hidden" asp-for="Id" />
+            <button type="submit" class="btn btn-danger"><i class="bi bi-trash me-1"></i>Sil</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">İptal</a>
+        </form>
+    </div>
+</div>

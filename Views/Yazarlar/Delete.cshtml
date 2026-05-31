@@ -1,0 +1,37 @@
+@model Yazar
+@{
+    ViewData["Title"] = "Yazar Sil";
+    ViewData["HideCreateButton"] = true;
+}
+
+<partial name="_PageHeader" />
+
+<div class="form-card delete-panel">
+    <div class="card-body">
+        <div class="alert alert-warning d-flex align-items-start gap-2 mb-4" role="alert">
+            <i class="bi bi-exclamation-triangle-fill fs-5"></i>
+            <div>
+                <strong>Dikkat!</strong> Bu yazarı silmek istediğinize emin misiniz?
+                @if (Model.Makaleler.Any())
+                {
+                    <span class="d-block mt-1 small">Bu yazara bağlı @Model.Makaleler.Count makale var; önce makaleleri silin veya taşıyın.</span>
+                }
+            </div>
+        </div>
+        <dl class="row mb-4">
+            <dt class="col-sm-3 text-muted">Ad Soyad</dt>
+            <dd class="col-sm-9 fw-medium">@Model.TamAd</dd>
+            <dt class="col-sm-3 text-muted">E-posta</dt>
+            <dd class="col-sm-9">@Model.Email</dd>
+            <dt class="col-sm-3 text-muted">Makale</dt>
+            <dd class="col-sm-9"><span class="badge badge-count">@Model.Makaleler.Count</span></dd>
+        </dl>
+        <form asp-action="Delete">
+            <input type="hidden" asp-for="Id" />
+            <button type="submit" class="btn btn-danger" @(Model.Makaleler.Any() ? "disabled" : null)>
+                <i class="bi bi-trash me-1"></i>Sil
+            </button>
+            <a asp-action="Index" class="btn btn-outline-secondary">İptal</a>
+        </form>
+    </div>
+</div>

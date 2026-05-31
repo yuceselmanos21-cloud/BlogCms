@@ -1,0 +1,50 @@
+@model IEnumerable<Makale>
+@{
+    ViewData["Title"] = "Makaleler";
+    ViewData["CreateButtonText"] = "Yeni Makale";
+}
+
+<partial name="_PageHeader" />
+
+@if (!Model.Any())
+{
+    <div class="content-card empty-state">
+        <i class="bi bi-file-earmark-plus d-block"></i>
+        <p class="mb-2">Henüz makale yok.</p>
+        <a asp-action="Create" class="btn btn-primary btn-sm">İlk makaleyi ekleyin</a>
+    </div>
+}
+else
+{
+    <div class="content-card">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th>@Html.DisplayNameFor(m => m.Baslik)</th>
+                        <th>Yazar</th>
+                        <th>@Html.DisplayNameFor(m => m.YayinTarihi)</th>
+                        <th>Yorum</th>
+                        <th class="table-actions">İşlemler</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="fw-medium">@item.Baslik</td>
+                            <td>@item.Yazar?.TamAd</td>
+                            <td>@item.YayinTarihi.ToShortDateString()</td>
+                            <td><span class="badge badge-count rounded-pill">@item.Yorumlar.Count</span></td>
+                            <td class="table-actions">
+                                <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary" title="Detay"><i class="bi bi-eye"></i></a>
+                                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary" title="Düzenle"><i class="bi bi-pencil"></i></a>
+                                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger" title="Sil"><i class="bi bi-trash"></i></a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}

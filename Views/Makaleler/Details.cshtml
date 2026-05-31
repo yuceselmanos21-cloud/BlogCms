@@ -1,0 +1,60 @@
+@model Makale
+@{
+    ViewData["Title"] = Model.Baslik;
+    ViewData["HideCreateButton"] = true;
+}
+
+<partial name="_PageHeader" />
+
+<article class="detail-card mb-4">
+    <div class="d-flex flex-wrap gap-2 mb-3">
+        <span class="badge text-bg-light border">
+            <i class="bi bi-person me-1"></i>@Model.Yazar?.TamAd
+        </span>
+        <span class="badge text-bg-light border">
+            <i class="bi bi-calendar3 me-1"></i>@Model.YayinTarihi.ToLongDateString()
+        </span>
+    </div>
+    <div class="article-content lh-lg">@Model.Icerik</div>
+</article>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="h5 mb-0 fw-semibold">
+        <i class="bi bi-chat-left-text me-2"></i>Yorumlar
+        <span class="badge badge-count rounded-pill ms-1">@Model.Yorumlar.Count</span>
+    </h2>
+    <a asp-controller="Yorumlar" asp-action="Create" asp-route-makaleId="@Model.Id" class="btn btn-success btn-sm">
+        <i class="bi bi-plus-lg me-1"></i>Yorum Ekle
+    </a>
+</div>
+
+@if (!Model.Yorumlar.Any())
+{
+    <div class="content-card empty-state py-4">
+        <p class="mb-0">Henüz yorum yok.</p>
+    </div>
+}
+else
+{
+    @foreach (var y in Model.Yorumlar.OrderByDescending(x => x.Tarih))
+    {
+        <div class="card comment-card shadow-sm border-0 mb-2">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start mb-1">
+                    <strong>@y.YorumcuAdi</strong>
+                    <small class="text-muted">@y.Tarih.ToString("g")</small>
+                </div>
+                <p class="mb-0 text-secondary">@y.Metin</p>
+            </div>
+        </div>
+    }
+}
+
+<div class="mt-4 pt-3 border-top">
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">
+        <i class="bi bi-pencil me-1"></i>Düzenle
+    </a>
+    <a asp-action="Index" class="btn btn-outline-secondary">
+        <i class="bi bi-arrow-left me-1"></i>Listeye Dön
+    </a>
+</div>

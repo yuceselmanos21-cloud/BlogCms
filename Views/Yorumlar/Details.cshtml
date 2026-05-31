@@ -1,0 +1,30 @@
+@model Yorum
+@{
+    ViewData["Title"] = "Yorum Detayı";
+    ViewData["Subtitle"] = Model.YorumcuAdi;
+    ViewData["HideCreateButton"] = true;
+}
+
+<partial name="_PageHeader" />
+
+<div class="detail-card mb-4">
+    <dl class="row mb-0">
+        <dt class="col-sm-3 text-muted">Makale</dt>
+        <dd class="col-sm-9">
+            <a asp-controller="Makaleler" asp-action="Details" asp-route-id="@Model.MakaleId" class="fw-medium">
+                @Model.Makale?.Baslik
+            </a>
+        </dd>
+        <dt class="col-sm-3 text-muted">Tarih</dt>
+        <dd class="col-sm-9">@Model.Tarih.ToString("f")</dd>
+        <dt class="col-sm-3 text-muted">Yorum</dt>
+        <dd class="col-sm-9 lh-lg">@Model.Metin</dd>
+    </dl>
+</div>
+
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">
+    <i class="bi bi-pencil me-1"></i>Düzenle
+</a>
+<a asp-action="Index" class="btn btn-outline-secondary">
+    <i class="bi bi-arrow-left me-1"></i>Listeye Dön
+</a>

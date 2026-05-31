@@ -1,0 +1,19 @@
+@{
+    var createText = ViewData["CreateButtonText"] as string ?? "Yeni Ekle";
+    var showButton = ViewData["HideCreateButton"] as bool? != true;
+}
+<div class="page-header d-flex flex-wrap justify-content-between align-items-center gap-3">
+    <div>
+        <h1 class="page-title">@ViewData["Title"]</h1>
+        @if (ViewData["Subtitle"] is string subtitle && !string.IsNullOrWhiteSpace(subtitle))
+        {
+            <p class="page-subtitle">@subtitle</p>
+        }
+    </div>
+    @if (showButton)
+    {
+        <a asp-action="Create" class="btn btn-primary">
+            <i class="bi bi-plus-lg me-1"></i>@createText
+        </a>
+    }
+</div>
