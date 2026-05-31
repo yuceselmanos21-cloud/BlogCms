@@ -5,4 +5,18 @@ obj/
 *.db
 *.db-shm
 *.db-wal
+
+# Gizli yapılandırma ve anahtarlar
 appsettings.*.local.json
+appsettings.Production.json
+secrets.json
+*.pfx
+*.pem
+.env
+.env.*
+*.env
+
+# Kullanıcı / IDE
+.idea/
+*.suo
+*.userosscache
